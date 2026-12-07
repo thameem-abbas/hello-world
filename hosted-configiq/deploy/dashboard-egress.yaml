@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: dashboard-configiq-egress
+  namespace: redhat-ods-applications
+  labels:
+    app.kubernetes.io/part-of: configiq
+spec:
+  podSelector:
+    matchLabels:
+      app: rhods-dashboard
+      app.kubernetes.io/part-of: rhods-dashboard
+      app.opendatahub.io/rhods-dashboard: "true"
+      deployment: rhods-dashboard
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: cp-configiq
+          podSelector:
+            matchLabels:
+              app: configiq-ui
+      ports:
+        - protocol: TCP
+          port: 8080
