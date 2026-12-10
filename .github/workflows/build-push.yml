@@ -10,6 +10,8 @@ on:
 
 jobs:
   build-and-push:
+    # Publish only from the upstream repository; this fork must not push images.
+    if: github.repository == 'rh-ai-community-plugins/hello-world'
     runs-on: ubuntu-latest
     name: Build and push container image
     steps:
@@ -39,6 +41,8 @@ jobs:
           registry: quay.io/rh-ai-community-plugins
 
   build-and-push-bff:
+    # Publish only from the upstream repository; this fork must not push images.
+    if: github.repository == 'rh-ai-community-plugins/hello-world'
     runs-on: ubuntu-latest
     name: Build and push BFF container image
     steps:

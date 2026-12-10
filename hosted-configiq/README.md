@@ -1,8 +1,8 @@
 # Hosted ConfigIQ for Janus
 
 > **Preserved earlier hosted-plugin proof.** This directory records the earlier
-> hosted-plugin integration experiment. The current production integration and
-> adapter live at
+> hosted-plugin integration experiment. The current experimental integration
+> and adapter live at
 > <https://github.com/thameem-abbas/configiq/tree/feat/rhoai-mode/integrations/rhoai-plugin>,
 > with the current verification docs in that repository/branch. The source and
 > verification statements below are historical.
@@ -23,12 +23,15 @@ configuration; plugin `CONFIGIQ_URL` is compiled into its browser bundle.
 ## Local checks and builds
 
 ```bash
+# Replace with the HTTPS origin of your ConfigIQ deployment.
+CONFIGIQ_URL=https://configiq.apps.example.com
+
 npm ci
 npm run typecheck
 npm run lint
 npm test
 npm run build
-podman build --build-arg CONFIGIQ_URL=https://configiq.apps.psap-de-h200-cluster.ibm.rhperfscale.org \
+podman build --build-arg CONFIGIQ_URL="$CONFIGIQ_URL" \
   -t localhost/configiq-ui:dev -f Containerfile .
 ```
 
@@ -76,10 +79,13 @@ the legacy dashboard Route can redirect to a different host. Confirm browser
 framing policy there before deploying.
 
 ```bash
+# Replace with the HTTPS origin of your ConfigIQ deployment.
+CONFIGIQ_URL=https://configiq.apps.example.com
+
 python3 deploy/render.py \
   --ui-image "$UI_DIGEST_REFERENCE" --web-image "$WEB_DIGEST_REFERENCE" \
   --dashboard-origin "$DASHBOARD_ORIGIN" \
-  --web-origin https://configiq.apps.psap-de-h200-cluster.ibm.rhperfscale.org \
+  --web-origin "$CONFIGIQ_URL" \
   > /tmp/opencode/configiq-janus.json
 ```
 

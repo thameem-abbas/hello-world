@@ -1,5 +1,21 @@
 # Hello World
 
+> **Experimental fork.** This fork preserves an experimental ConfigIQ
+> integration prototype on
+> [`task-configiq-hosted`](https://github.com/thameem-abbas/hello-world/tree/task-configiq-hosted).
+> The current integration and adapter live in
+> [thameem-abbas/configiq `feat/rhoai-mode`](https://github.com/thameem-abbas/configiq/tree/feat/rhoai-mode/integrations/rhoai-plugin);
+> [`hosted-configiq/`](hosted-configiq/) preserves an earlier prototype. This
+> fork is not an officially supported Red Hat product and makes no support or
+> delivery commitment; container images named in this README come from the
+> upstream project, and the inherited image publishing workflow publishes only
+> from the upstream repository. Packaging or distributing a disconnected image
+> bundle requires a
+> stakeholder review of component notices and distribution terms, with
+> agreement from Nathan Scott and product management. That review is a
+> prerequisite; this README does not claim licensing is cleared or set
+> distribution terms.
+
 A community plugin for the **Red Hat OpenShift AI (RHOAI) Dashboard** that serves as both a **reference implementation** and a **scaffold** for building your own plugins. It uses Webpack 5 Module Federation to integrate with the dashboard at runtime.
 
 ## What's Inside
